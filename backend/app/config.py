@@ -4,12 +4,16 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
+IS_VERCEL = bool(os.getenv("VERCEL"))
 
 
 class Settings:
     APP_NAME: str = os.getenv("APP_NAME", "Dhiru Art API")
-    APP_ENV: str = os.getenv("APP_ENV", "development")
-    DATABASE_URL: str = os.getenv("DATABASE_URL", f"sqlite:///{(BASE_DIR / 'dhiru_art.db').as_posix()}")
+    APP_ENV: str = os.getenv("APP_ENV", "production" if IS_VERCEL else "development")
+    DATABASE_URL: str = os.getenv(
+        "DATABASE_URL",
+        "sqlite:////tmp/dhiru_art.db" if IS_VERCEL else f"sqlite:///{(BASE_DIR / 'dhiru_art.db').as_posix()}",
+    )
 
     JWT_SECRET_KEY: str = os.getenv("JWT_SECRET_KEY", "dhiru-art-dev-secret-change-in-prod-9881736179")
     JWT_ALGORITHM: str = os.getenv("JWT_ALGORITHM", "HS256")
@@ -23,7 +27,7 @@ class Settings:
     ]
 
     MAX_UPLOAD_BYTES: int = int(os.getenv("MAX_UPLOAD_MB", "10")) * 1024 * 1024
-    UPLOAD_DIR: Path = Path(__file__).resolve().parent / "uploads"
+    UPLOAD_DIR: Path = Path("/tmp/dhiru_uploads") if IS_VERCEL else (Path(__file__).resolve().parent / "uploads")
 
     RAZORPAY_KEY_ID: str = os.getenv("RAZORPAY_KEY_ID", "").strip()
     RAZORPAY_KEY_SECRET: str = os.getenv("RAZORPAY_KEY_SECRET", "").strip()

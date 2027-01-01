@@ -10,9 +10,12 @@ const API_BASE = (() => {
   if (window.DHIRU_API_BASE) return window.DHIRU_API_BASE;
   const host = window.location.hostname || "127.0.0.1";
   const protocol = window.location.protocol.startsWith("http") ? window.location.protocol : "http:";
-  // If served directly from FastAPI on port 8000, use same origin; otherwise default to port 8000
-  if (window.location.port === "8000") return "";
-  return `${protocol}//${host}:8000`;
+  // If running a separate local frontend server (5500/3000) or file://, call local backend on :8000
+  if (window.location.protocol === "file:" || window.location.port === "5500" || window.location.port === "3000") {
+    return `${protocol}//${host}:8000`;
+  }
+  // On FastAPI (:8000) or production hosts (e.g. Vercel), use same origin
+  return "";
 })();
 
 const TOKEN_KEY = "dhiru_art_token";
