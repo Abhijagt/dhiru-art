@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhiru Art – Art Gallery, Grid Learning &amp; Custom Portrait Studio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="hero_eyebrow">Fine Graphite &amp; Charcoal Atelier</span>
+        <h1 data-i18n="hero_title">Every stroke tells a story. Learn the grid, or commission yours.</h1>
+        <p class="lead" data-i18n="hero_lead">
+          Welcome to <strong>Dhiru Art</strong> — a bespoke portrait studio and interactive sketch learning atelier. Explore realistic pencil and charcoal drawings, master proportions with our live grid drawing system, or book a handcrafted custom portrait.
+        </p>
+        <div class="hero-cta">
+          <a href="gallery.html" class="btn btn-primary" data-i18n="cta_explore">Explore Artwork</a>
+          <a href="booking.html" class="btn btn-accent" data-i18n="cta_order">Order Custom Portrait</a>
+          <a href="grid-studio.html" class="btn btn-outline" data-i18n="cta_grid_studio">Open Grid Studio</a>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div class="stat-item">
+            <strong id="statArtworks">—</strong>
+            <span data-i18n="stat_sketches">Gallery Sketches</span>
+          </div>
+          <div class="stat-item">
+            <strong id="statViews">—</strong>
+            <span data-i18n="stat_views">Artwork Views</span>
+          </div>
+          <div class="stat-item">
+            <strong id="statRating">4.9★</strong>
+            <span data-i18n="stat_rating">Client Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-frame">
+        <div class="hero-frame-inner">
+          <img id="heroShowcaseImg" src="" alt="Featured Charcoal &amp; Graphite Portrait by Dhiru Art" />
+          <div class="hero-grid-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="hero-badge">
+          <strong>Grid-Ready Reference</strong>
+          <span>Proportional A0–A4 overlays</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Artist Introduction -->
+  <section class="section section-white">
+    <div class="container grid-2" style="align-items:center;">
+      <div class="card" style="padding:14px;">
+        <img id="homeArtistPhoto" src="" alt="Artist Dhiru Art" style="border-radius:10px;aspect-ratio:4/3;width:100%;object-fit:cover;" />
+      </div>
+      <div>
+        <span class="eyebrow" data-i18n="meet_artist">Meet The Artist</span>
+        <h2 id="homeArtistName">Dhiru Art</h2>
+        <p class="lead" id="homeArtistBio">
+          Specializing in hyper-realistic graphite portraits, expressive charcoal studies, and couple commissions crafted with patience and precision.
+        </p>
+        <div class="chip-row mt-2" id="homeArtistSpecs"></div>
+        <div class="hero-cta mt-3">
+          <a href="artist.html" class="btn btn-primary" data-i18n="btn_view_profile">View Full Profile</a>
+          <a href="https://instagram.com/dhiru_art_03" target="_blank" rel="noopener" class="btn btn-outline">@dhiru_art_03</a>
+          <a href="https://wa.me/919881736179?text=Hello%20Dhiru%20Art!" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp: 9881736179</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Sketches -->
+  <section class="section section-cream">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-i18n="featured_eyebrow">Curated Highlights</span>
+          <h2 data-i18n="featured_title">Featured Sketches</h2>
+        </div>
+        <a href="gallery.html" class="btn btn-outline" data-i18n="btn_view_all_sketches">View All Sketches &rarr;</a>
+      </div>
+      <div class="grid-3" id="featuredGrid">
+        <div class="loader"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drawing Categories -->
+  <section class="section section-beige">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-i18n="cat_eyebrow">Explore By Medium &amp; Subject</span>
+          <h2 data-i18n="cat_title">Drawing Categories</h2>
+        </div>
+      </div>
+      <div class="grid-4" id="categoriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Popular Artwork -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-i18n="popular_eyebrow">Community Favourites</span>
+          <h2 data-i18n="popular_title">Popular Artwork</h2>
+        </div>
+        <a href="gallery.html?sort=most_liked" class="btn btn-outline" data-i18n="btn_most_liked">Explore Most Liked &rarr;</a>
+      </div>
+      <div class="grid-3" id="popularGrid"></div>
+    </div>
+  </section>
+
+  <!-- How the Grid Drawing Method Works -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" style="color:var(--accent-gold);" data-i18n="grid_how_eyebrow">Interactive Learning System</span>
+          <h2 data-i18n="grid_how_title">How the Grid Drawing Method Works</h2>
+          <p class="lead" data-i18n="grid_how_lead">Break complex portraits into manageable coordinates (A1, B2, C3...) without losing true proportions.</p>
+        </div>
+        <a href="grid-studio.html" class="btn btn-light" data-i18n="btn_launch_grid">Launch Grid Studio</a>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);color:#fff;">
+          <div class="card-body">
+            <span class="mono" style="color:var(--accent-gold);font-size:0.85rem;">01 / OVERLAY</span>
+            <h3 style="margin-top:8px;">Pick Sketch &amp; Grid Density</h3>
+            <p style="color:rgba(250,247,242,0.75);font-size:0.92rem;">
+              Choose any gallery sketch or upload your own reference. Apply 4x4 up to 12x12 or custom rows &amp; columns while keeping exact aspect ratio.
+            </p>
+          </div>
+        </div>
+        <div class="card" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);color:#fff;">
+          <div class="card-body">
+            <span class="mono" style="color:var(--accent-gold);font-size:0.85rem;">02 / FOCUS</span>
+            <h3 style="margin-top:8px;">Highlight Individual Squares</h3>
+            <p style="color:rgba(250,247,242,0.75);font-size:0.92rem;">
+              Tap or click coordinates like <span class="mono">B3</span> to highlight and zoom into one square at a time, using touch or mouse effortlessly.
+            </p>
+          </div>
+        </div>
+        <div class="card" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);color:#fff;">
+          <div class="card-body">
+            <span class="mono" style="color:var(--accent-gold);font-size:0.85rem;">03 / PRINT</span>
+            <h3 style="margin-top:8px;">Export ISO Paper References</h3>
+            <p style="color:rgba(250,247,242,0.75);font-size:0.92rem;">
+              Generate high-resolution printable grid sheets scaled cleanly for A4, A3, A2, A1, or A0 drawing sheets with margins and coordinates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Portrait Booking Section -->
+  <section class="section section-cream">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-i18n="comm_eyebrow">Bespoke Commissions</span>
+          <h2 data-i18n="comm_title">Order a Custom Portrait</h2>
+          <p class="lead" data-i18n="comm_lead">Turn cherished photographs into museum-grade hand-drawn graphite or charcoal artwork.</p>
+        </div>
+        <a href="booking.html" class="btn btn-primary" data-i18n="btn_start_comm">Start Your Commission</a>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-body">
+            <span class="badge badge-bronze">Single Portrait</span>
+            <h3 class="mt-2">Solo Classic Study</h3>
+            <p class="muted" style="font-size:0.9rem;">Ideal for birthdays, graduations, and timeless solo keepsakes in graphite or charcoal.</p>
+            <p class="mt-2"><strong class="serif" style="font-size:1.7rem;" id="priceSingle">From ₹1,499</strong></p>
+            <a href="booking.html?type=single" class="btn btn-outline btn-sm mt-1">Book Single Portrait</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="badge badge-bronze">Couple Portrait</span>
+            <h3 class="mt-2">Romantic &amp; Anniversary</h3>
+            <p class="muted" style="font-size:0.9rem;">Two subjects harmoniously composed from one or combined photographs on archival paper.</p>
+            <p class="mt-2"><strong class="serif" style="font-size:1.7rem;" id="priceCouple">From ₹2,499</strong></p>
+            <a href="booking.html?type=couple" class="btn btn-outline btn-sm mt-1">Book Couple Portrait</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="badge badge-bronze">Group Portrait</span>
+            <h3 class="mt-2">Family &amp; Ensemble</h3>
+            <p class="muted" style="font-size:0.9rem;">Detailed multi-person heirloom portraits on larger A3, A2, or A1 sheets.</p>
+            <p class="mt-2"><strong class="serif" style="font-size:1.7rem;" id="priceGroup">From ₹3,499</strong></p>
+            <a href="booking.html?type=group" class="btn btn-outline btn-sm mt-1">Book Group Portrait</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Testimonials -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-i18n="reviews_eyebrow">Client Stories</span>
+          <h2 data-i18n="reviews_title">Customer Testimonials</h2>
+        </div>
+        <a href="account.html#reviews" class="btn btn-outline" data-i18n="btn_leave_review">Leave a Review</a>
+      </div>
+      <div class="grid-3" id="testimonialsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Instagram Gallery -->
+  <section class="section section-beige">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Studio Feed</span>
+          <h2>Instagram Gallery &bull; @dhiru_art_03</h2>
+        </div>
+        <a href="https://instagram.com/dhiru_art_03" target="_blank" rel="noopener" class="btn btn-primary">Follow @dhiru_art_03</a>
+      </div>
+      <div class="grid-4" id="instagramGrid"></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section section-white">
+    <div class="container card" style="padding:clamp(28px,4vw,48px);background:linear-gradient(135deg, var(--bg-cream), var(--bg-beige));">
+      <div class="grid-2" style="align-items:center;">
+        <div>
+          <span class="eyebrow" data-i18n="contact_eyebrow">Direct Studio Desk</span>
+          <h2 data-i18n="contact_title">Have a special portrait request or framing question?</h2>
+          <p class="lead" data-i18n="contact_lead">Reach out directly to Dhiru Art via WhatsApp or phone for quick photo evaluations and custom sizing advice.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;">
+          <a href="https://wa.me/919881736179?text=Hello%20Dhiru%20Art%2C%20I%20want%20to%20discuss%20a%20custom%20portrait." target="_blank" rel="noopener" class="btn btn-primary">WhatsApp 9881736179</a>
+          <a href="tel:9881736179" class="btn btn-outline">Call 9881736179</a>
+          <a href="https://instagram.com/dhiru_art_03" target="_blank" rel="noopener" class="btn btn-outline">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="siteFooter"></footer>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

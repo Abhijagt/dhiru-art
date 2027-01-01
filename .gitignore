@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+backend/.env
+
+# Local Database & Generated Media
+*.db
+*.sqlite
+*.sqlite3
+backend/app/uploads/*
+!backend/app/uploads/.gitkeep
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

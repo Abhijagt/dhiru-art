@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Custom Portrait – Dhiru Art</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <section class="section section-white" style="padding-bottom:32px;">
+    <div class="container">
+      <span class="eyebrow" data-i18n="book_eyebrow">Bespoke Commissions</span>
+      <h1 data-i18n="book_title">Book a Custom Hand-Drawn Portrait</h1>
+      <p class="lead" data-i18n="book_lead">Upload your reference photo, select paper size and drawing style, preview your live estimated price, and track every stage from approval to delivery.</p>
+    </div>
+  </section>
+
+  <section class="section section-cream" style="padding-top:32px;">
+    <div class="container booking-grid">
+      <form id="bookingForm" class="card card-body" style="padding:28px;">
+        <h2 style="font-size:1.7rem;margin-bottom:16px;" data-i18n="book_form_title">Portrait Commission Details</h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customerName" data-i18n="lbl_name">Customer Name *</label>
+            <input type="text" id="customerName" name="customer_name" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="customerEmail" data-i18n="lbl_email">Email Address *</label>
+            <input type="email" id="customerEmail" name="email" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customerPhone" data-i18n="lbl_phone">Phone / WhatsApp Number *</label>
+            <input type="tel" id="customerPhone" name="phone" class="form-control" required placeholder="e.g. 9881736179" />
+          </div>
+          <div class="form-group">
+            <label for="portraitType" data-i18n="lbl_ptype">Portrait Type *</label>
+            <select id="portraitType" name="portrait_type" class="form-control" required>
+              <option value="single">Single Portrait</option>
+              <option value="couple">Couple Portrait</option>
+              <option value="group">Group Portrait</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="numPeople">Number of People *</label>
+            <input type="number" id="numPeople" name="num_people" class="form-control" min="1" max="15" value="1" required />
+          </div>
+          <div class="form-group">
+            <label for="paperSize">Preferred Paper Size *</label>
+            <select id="paperSize" name="paper_size" class="form-control" required>
+              <option value="A4">A4 (210 &times; 297 mm)</option>
+              <option value="A3" selected>A3 (297 &times; 420 mm)</option>
+              <option value="A2">A2 (420 &times; 594 mm)</option>
+              <option value="A1">A1 (594 &times; 841 mm)</option>
+              <option value="A0">A0 (841 &times; 1189 mm)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="drawingStyle">Drawing Style *</label>
+            <select id="drawingStyle" name="drawing_style" class="form-control" required>
+              <option value="Realistic Graphite Pencil">Realistic Graphite Pencil</option>
+              <option value="Deep Charcoal Portrait">Deep Charcoal Portrait</option>
+              <option value="Hybrid Graphite & Charcoal">Hybrid Graphite &amp; Charcoal</option>
+              <option value="Fine Stipple & Hatching">Fine Stipple &amp; Hatching</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="deliveryDate">Preferred Delivery Date</label>
+            <input type="date" id="deliveryDate" name="preferred_delivery_date" class="form-control" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="referencePhoto">Reference Photograph Upload *</label>
+          <input type="file" id="referencePhoto" name="reference_image" accept="image/*" class="form-control" required style="padding:9px;" />
+          <div id="refPreviewWrap" class="hidden mt-1">
+            <img id="refPreviewImg" alt="Reference Preview" style="max-height:180px;border-radius:10px;border:1px solid var(--border-soft);" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="deliveryAddress">Delivery Address (for physical shipping)</label>
+          <textarea id="deliveryAddress" name="delivery_address" class="form-control" style="min-height:76px;" placeholder="Street, City, State, PIN Code"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="specialInstructions">Special Instructions</label>
+          <textarea id="specialInstructions" name="special_instructions" class="form-control" placeholder="Background preferences, combining two photos, custom message, framing request..."></textarea>
+        </div>
+
+        <button type="submit" id="submitBookingBtn" class="btn btn-primary" style="width:100%;padding:14px;" data-i18n="btn_confirm_booking">
+          Confirm Portrait Booking
+        </button>
+      </form>
+
+      <!-- Live Price Estimate & Confirmation Panel -->
+      <aside style="display:flex;flex-direction:column;gap:20px;">
+        <div class="card card-body" style="background:var(--charcoal-900);color:#fff;">
+          <span class="eyebrow" style="color:var(--accent-gold);" data-i18n="est_eyebrow">Transparent Pricing</span>
+          <h3 style="color:#fff;" data-i18n="est_title">Estimated Commission</h3>
+          <div id="estimateAmount" class="serif" style="font-size:3rem;color:var(--accent-gold);line-height:1.1;margin:8px 0;">₹2,199</div>
+          <p id="estimateBreakdown" style="font-size:0.86rem;color:rgba(250,247,242,0.78);margin:0;">
+            Calculating based on portrait type, number of faces, and paper size...
+          </p>
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.14);margin:16px 0;" />
+          <ul style="list-style:none;padding:0;margin:0;font-size:0.85rem;color:rgba(250,247,242,0.8);display:flex;flex-direction:column;gap:6px;">
+            <li>&check; Acid-free archival drawing paper</li>
+            <li>&check; Progress preview before shipping</li>
+            <li>&check; Razorpay &amp; secure online payment</li>
+            <li>&check; Live 11-stage order tracking</li>
+          </ul>
+        </div>
+
+        <div class="card card-body hidden" id="bookingSuccessCard" style="border:2px solid var(--accent-sage);">
+          <span class="badge badge-success">Order Submitted</span>
+          <h3 class="mt-2">Booking Confirmed!</h3>
+          <p class="muted" style="font-size:0.9rem;">Your Order Code: <strong class="mono" id="createdOrderCode"></strong></p>
+          <p class="muted" style="font-size:0.88rem;">You can pay online now or track approval &amp; status from your Customer Account.</p>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
+            <button type="button" id="payNowBtn" class="btn btn-accent">Proceed to Online Payment</button>
+            <a href="account.html#orders" class="btn btn-outline">View in My Orders</a>
+          </div>
+        </div>
+
+        <div class="card card-body">
+          <h4>Need Assistance?</h4>
+          <p class="muted" style="font-size:0.88rem;">Unsure which photo works best? Send your photo on WhatsApp for a free evaluation.</p>
+          <a href="https://wa.me/919881736179?text=Hello%20Dhiru%20Art%2C%20please%20help%20me%20choose%20a%20portrait%20reference%20photo." target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp: 9881736179</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Payment Checkout Modal (Razorpay Live or Clearly Labeled Sandbox Mode) -->
+  <div class="modal-backdrop" id="paymentModal">
+    <div class="modal-card" style="width:min(480px,100%);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="badge badge-warning" id="paymentModeBadge">Payment Gateway</span>
+        <button type="button" class="btn btn-outline btn-sm" id="closePayModal">Close</button>
+      </div>
+      <h2 class="mt-2">Complete Portrait Payment</h2>
+      <p class="muted" id="paymentSummaryText"></p>
+      <div id="sandboxNotice" class="hidden" style="background:#fbf2df;color:#7a5210;padding:12px;border-radius:10px;font-size:0.84rem;margin:12px 0;">
+        <strong>Sandbox / Demo Payment Mode:</strong> Live Razorpay keys are not configured on this server, so this checkout runs in verified Sandbox simulation mode. No real money is charged.
+      </div>
+      <div style="background:var(--bg-cream);padding:14px;border-radius:10px;margin:14px 0;">
+        <div class="muted" style="font-size:0.78rem;">AMOUNT PAYABLE</div>
+        <div class="serif" style="font-size:2.2rem;" id="payModalAmount">₹0</div>
+        <div class="mono muted" style="font-size:0.78rem;" id="payModalOrderRef"></div>
+      </div>
+      <button type="button" id="confirmSandboxPayBtn" class="btn btn-primary" style="width:100%;">Authorize Payment</button>
+    </div>
+  </div>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="js/booking.js"></script>
+</body>
+</html>

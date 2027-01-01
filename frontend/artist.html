@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artist Profile – Dhiru Art</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <section class="section section-white">
+    <div class="container artist-profile-grid">
+      <div class="card" style="padding:14px;">
+        <img id="artistPhoto" src="" alt="Dhiru Art Portrait" style="border-radius:12px;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--bg-beige);" />
+      </div>
+      <div>
+        <span class="eyebrow" data-i18n="artist_eyebrow">Featured Artist Profile</span>
+        <h1 id="artistName">Dhiru Art</h1>
+        <p class="lead" id="artistBio"></p>
+        <p class="muted" id="artistPortfolioDesc"></p>
+
+        <div class="chip-row mt-2" id="artistSpecs"></div>
+
+        <div class="artist-kpi-grid mt-3">
+          <div class="kpi-card">
+            <span>Experience</span>
+            <strong id="statExp">6+ yrs</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Completed Sketches</span>
+            <strong id="statSketches">—</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Total Likes</span>
+            <strong id="statLikes">—</strong>
+          </div>
+        </div>
+
+        <div class="hero-cta mt-3">
+          <a id="artistIgLink" href="https://instagram.com/dhiru_art_03" target="_blank" rel="noopener" class="btn btn-primary">Instagram @dhiru_art_03</a>
+          <a id="artistWaLink" href="https://wa.me/919881736179" target="_blank" rel="noopener" class="btn btn-accent">Contact on WhatsApp</a>
+          <a id="artistPhoneLink" href="tel:9881736179" class="btn btn-outline">Call 9881736179</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Portfolio Highlights</span>
+          <h2 data-i18n="artist_works_title">Completed Sketches &amp; Favourite Drawings</h2>
+        </div>
+        <a href="gallery.html" class="btn btn-outline">Open Full Gallery</a>
+      </div>
+      <div class="grid-3" id="artistWorksGrid"></div>
+    </div>
+  </section>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="js/artist.js"></script>
+</body>
+</html>

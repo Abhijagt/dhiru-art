@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Account – Dhiru Art</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <!-- Auth Section (shown when logged out) -->
+  <section class="section section-cream" id="authSection">
+    <div class="container" style="max-width:920px;">
+      <div class="grid-2">
+        <form id="loginForm" class="card card-body" style="padding:28px;">
+          <span class="eyebrow" data-i18n="auth_welcome">Welcome Back</span>
+          <h2 data-i18n="auth_signin">Sign In</h2>
+          <div class="form-group mt-2">
+            <label for="loginEmail" data-i18n="lbl_email">Email Address</label>
+            <input type="email" id="loginEmail" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="form-control" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="auth_signin">Sign In</button>
+          <p class="muted mt-2" style="font-size:0.82rem;">
+            Demo accounts (from README): Customer or Artist Admin credentials work here.
+          </p>
+        </form>
+
+        <form id="registerForm" class="card card-body" style="padding:28px;">
+          <span class="eyebrow" data-i18n="auth_join">Join The Atelier</span>
+          <h2 data-i18n="auth_register">Create Account</h2>
+          <div class="form-group mt-2">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="regEmail" data-i18n="lbl_email">Email Address</label>
+            <input type="email" id="regEmail" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="regPhone">Phone Number</label>
+            <input type="tel" id="regPhone" class="form-control" placeholder="10-digit mobile" />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password (min 6 chars)</label>
+            <input type="password" id="regPassword" class="form-control" minlength="6" required />
+          </div>
+          <button type="submit" class="btn btn-accent" style="width:100%;" data-i18n="btn_create_acct">Create Customer Account</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logged-In Customer Dashboard -->
+  <section class="section section-cream hidden" id="dashboardSection">
+    <div class="container dash-layout">
+      <aside class="dash-sidebar">
+        <div style="padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--border-soft);">
+          <strong id="userDisplayName" style="font-family:var(--font-serif);font-size:1.35rem;"></strong>
+          <div id="userDisplayEmail" class="muted" style="font-size:0.82rem;"></div>
+          <span id="userRoleBadge" class="badge badge-bronze mt-1"></span>
+        </div>
+        <button class="dash-nav-btn active" data-tab="orders">My Orders &amp; Tracking</button>
+        <button class="dash-nav-btn" data-tab="favourites">Favourite Artwork</button>
+        <button class="dash-nav-btn" data-tab="grid">Saved Grid Settings</button>
+        <button class="dash-nav-btn" data-tab="payments">Payment History</button>
+        <button class="dash-nav-btn" data-tab="reviews">Submit a Review</button>
+        <button class="dash-nav-btn" data-tab="profile">My Profile</button>
+        <a href="admin.html" id="adminShortcutBtn" class="dash-nav-btn hidden" style="color:var(--accent-bronze);font-weight:700;">Open Artist Admin Studio &rarr;</a>
+        <hr style="border:none;border-top:1px solid var(--border-soft);margin:12px 0;" />
+        <button type="button" id="logoutBtn" class="dash-nav-btn" style="color:var(--accent-crimson);">Sign Out</button>
+      </aside>
+
+      <div>
+        <!-- Orders Tab -->
+        <div id="tab-orders" class="dash-tab">
+          <div class="section-header" style="margin-bottom:20px;">
+            <div>
+              <span class="eyebrow">Commission Tracker</span>
+              <h2>My Portrait Orders</h2>
+            </div>
+            <a href="booking.html" class="btn btn-primary btn-sm">+ New Portrait Order</a>
+          </div>
+          <div id="myOrdersList" style="display:flex;flex-direction:column;gap:16px;"></div>
+        </div>
+
+        <!-- Favourites Tab -->
+        <div id="tab-favourites" class="dash-tab hidden">
+          <h2>Favourite Sketches</h2>
+          <div class="grid-3 mt-2" id="favouritesGrid"></div>
+        </div>
+
+        <!-- Saved Grid Settings Tab -->
+        <div id="tab-grid" class="dash-tab hidden">
+          <h2>Saved Grid Configurations</h2>
+          <div class="grid-2 mt-2" id="savedGridsList"></div>
+        </div>
+
+        <!-- Payment History Tab -->
+        <div id="tab-payments" class="dash-tab hidden">
+          <h2>Payment History &amp; Receipts</h2>
+          <div class="table-wrap mt-2">
+            <table>
+              <thead>
+                <tr>
+                  <th>Receipt #</th>
+                  <th>Order</th>
+                  <th>Amount</th>
+                  <th>Gateway / Mode</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="paymentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div id="tab-reviews" class="dash-tab hidden">
+          <h2>Share Your Experience</h2>
+          <form id="reviewForm" class="card card-body mt-2" style="max-width:620px;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="revRating">Star Rating</label>
+                <select id="revRating" name="rating" class="form-control">
+                  <option value="5">5 Stars – Extraordinary</option>
+                  <option value="4">4 Stars – Very Good</option>
+                  <option value="3">3 Stars – Good</option>
+                  <option value="2">2 Stars – Fair</option>
+                  <option value="1">1 Star – Poor</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="revOrderId">Related Order (Optional)</label>
+                <select id="revOrderId" name="order_id" class="form-control">
+                  <option value="">General Studio Review</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="revComment">Your Feedback *</label>
+              <textarea id="revComment" name="comment" class="form-control" required placeholder="Tell us about your portrait likeness, packaging, or grid learning experience..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="revPhoto">Upload Completed Portrait Photo (Optional)</label>
+              <input type="file" id="revPhoto" name="completed_photo" accept="image/*" class="form-control" style="padding:8px;" />
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Review</button>
+          </form>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="tab-profile" class="dash-tab hidden">
+          <h2>Profile Details</h2>
+          <form id="profileUpdateForm" class="card card-body mt-2" style="max-width:520px;">
+            <div class="form-group">
+              <label for="profName">Full Name</label>
+              <input type="text" id="profName" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="profPhone">Phone Number</label>
+              <input type="tel" id="profPhone" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Receipt / Payment Modal -->
+  <div class="modal-backdrop" id="acctPayModal">
+    <div class="modal-card" style="width:min(460px,100%);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="badge badge-warning" id="acctPayBadge">Checkout</span>
+        <button type="button" class="btn btn-outline btn-sm" id="closeAcctPayModal">Close</button>
+      </div>
+      <h2 class="mt-2">Pay for Portrait Order</h2>
+      <div id="acctSandboxNote" class="hidden" style="background:#fbf2df;color:#7a5210;padding:10px;border-radius:8px;font-size:0.82rem;margin:10px 0;">
+        <strong>Sandbox Mode:</strong> Razorpay live keys not configured; transaction runs in verified demo mode.
+      </div>
+      <div style="background:var(--bg-cream);padding:14px;border-radius:10px;margin:14px 0;">
+        <div class="muted" style="font-size:0.78rem;">PAYABLE AMOUNT</div>
+        <div class="serif" style="font-size:2rem;" id="acctPayAmount"></div>
+        <div class="mono muted" style="font-size:0.78rem;" id="acctPayRef"></div>
+      </div>
+      <button type="button" id="confirmAcctPayBtn" class="btn btn-primary" style="width:100%;">Complete Payment</button>
+    </div>
+  </div>
+
+  <!-- Payment Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModal">
+    <div class="modal-card" style="width:min(500px,100%);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="badge badge-success">Official Payment Receipt</span>
+        <button type="button" class="btn btn-outline btn-sm" id="closeReceiptModal">Close</button>
+      </div>
+      <div id="receiptContent" class="mt-2" style="background:var(--bg-cream);padding:20px;border-radius:12px;border:1px solid var(--border-soft);"></div>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button type="button" id="printReceiptBtn" class="btn btn-primary" style="flex:1;">Print / Save PDF Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="js/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Grid Drawing Studio – Dhiru Art</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <section class="section section-white" style="padding:28px 0 22px;">
+    <div class="container">
+      <span class="eyebrow" data-i18n="grid_studio_eyebrow">Interactive Learning Workspace</span>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+        <div>
+          <h1 style="font-size:clamp(1.9rem,3.4vw,2.8rem);margin-bottom:6px;" data-i18n="grid_studio_title">Grid Drawing Learning Studio</h1>
+          <p class="lead" style="font-size:0.98rem;" data-i18n="grid_studio_lead">Proportional grid overlay, square-by-square coordinate focus (A1, B2, C3...), touch-friendly zooming, and ISO A0–A4 printable reference export.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="saveGridSettingsBtn" class="btn btn-outline btn-sm" data-i18n="btn_save_grid">Save My Grid Settings</button>
+          <a href="gallery.html" class="btn btn-outline btn-sm" data-i18n="btn_browse_gallery">Browse Gallery</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream" style="padding-top:24px;">
+    <div class="container studio-shell">
+      <!-- Controls Panel -->
+      <aside class="studio-panel">
+        <div class="form-group">
+          <label for="artworkSelect">Select Gallery Artwork</label>
+          <select id="artworkSelect" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="customImageInput">Or Upload Your Own Reference Image</label>
+          <input type="file" id="customImageInput" accept="image/*" class="form-control" style="padding:8px;" />
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border-soft);margin:16px 0;" />
+
+        <div class="form-group">
+          <label>Grid Presets</label>
+          <div class="preset-grid" id="presetButtons">
+            <button type="button" class="preset-btn" data-preset="4">4&times;4</button>
+            <button type="button" class="preset-btn" data-preset="5">5&times;5</button>
+            <button type="button" class="preset-btn active" data-preset="8">8&times;8</button>
+            <button type="button" class="preset-btn" data-preset="10">10&times;10</button>
+            <button type="button" class="preset-btn" data-preset="12">12&times;12</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rowsInput">Rows (A–Z)</label>
+            <input type="number" id="rowsInput" class="form-control" min="1" max="26" value="8" />
+          </div>
+          <div class="form-group">
+            <label for="colsInput">Columns (1–30)</label>
+            <input type="number" id="colsInput" class="form-control" min="1" max="30" value="8" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="thicknessRange">Line Thickness: <span id="thicknessVal" class="mono">1.5px</span></label>
+          <input type="range" id="thicknessRange" min="0.5" max="5" step="0.5" value="1.5" style="width:100%;" />
+        </div>
+
+        <div class="form-group">
+          <label for="opacityRange">Grid Opacity: <span id="opacityVal" class="mono">75%</span></label>
+          <input type="range" id="opacityRange" min="0.1" max="1" step="0.05" value="0.75" style="width:100%;" />
+        </div>
+
+        <div class="form-group">
+          <label>Grid Line Colour</label>
+          <div class="color-swatches">
+            <button type="button" class="swatch active" data-color="#a83c32" style="background:#a83c32;" title="Artist Crimson"></button>
+            <button type="button" class="swatch" data-color="#1e1c1a" style="background:#1e1c1a;" title="Charcoal"></button>
+            <button type="button" class="swatch" data-color="#1f5a8a" style="background:#1f5a8a;" title="Cobalt Blue"></button>
+            <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff;" title="Pure White"></button>
+            <button type="button" class="swatch" data-color="#c6a477" style="background:#c6a477;" title="Warm Gold"></button>
+            <input type="color" id="colorPicker" value="#a83c32" title="Custom Colour" style="width:34px;height:28px;border:none;background:none;cursor:pointer;" />
+          </div>
+        </div>
+
+        <div class="form-group" style="display:flex;flex-direction:column;gap:8px;">
+          <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
+            <input type="checkbox" id="showGridCheck" checked /> Show Grid Overlay
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
+            <input type="checkbox" id="showLabelsCheck" checked /> Show Coordinate Labels (A1, B2...)
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
+            <input type="checkbox" id="focusDimCheck" /> Focus Mode (Dim Non-Highlighted Squares)
+          </label>
+        </div>
+
+        <div class="form-group" style="background:var(--bg-cream);padding:12px;border-radius:10px;">
+          <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;color:var(--accent-bronze);">Selected Squares</div>
+          <div id="highlightedList" class="mono mt-1" style="font-size:0.84rem;">Tap or click any square on canvas</div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button type="button" id="clearHighlightsBtn" class="btn btn-outline btn-sm">Clear Highlights</button>
+            <button type="button" id="resetGridBtn" class="btn btn-outline btn-sm">Reset Grid</button>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border-soft);margin:16px 0;" />
+
+        <!-- Printable ISO Paper Reference -->
+        <div>
+          <span class="eyebrow" style="margin-bottom:6px;">Printable Reference</span>
+          <div class="form-group">
+            <label for="paperSizeSelect">ISO Paper Size (Aspect-Preserved)</label>
+            <select id="paperSizeSelect" class="form-control">
+              <option value="A4">A4 (210 &times; 297 mm)</option>
+              <option value="A3">A3 (297 &times; 420 mm)</option>
+              <option value="A2">A2 (420 &times; 594 mm)</option>
+              <option value="A1">A1 (594 &times; 841 mm)</option>
+              <option value="A0">A0 (841 &times; 1189 mm)</option>
+            </select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" id="downloadGridBtn" class="btn btn-primary btn-sm" style="width:100%;" data-i18n="btn_download_grid">Download Grid Overlay Image (PNG)</button>
+            <button type="button" id="downloadPrintableBtn" class="btn btn-accent btn-sm" style="width:100%;" data-i18n="btn_download_iso">Generate &amp; Download Printable ISO Sheet</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Canvas Workspace -->
+      <div class="studio-canvas-area" id="studioWorkspace">
+        <div class="studio-toolbar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="activeArtworkTitle" style="font-family:var(--font-serif);font-size:1.2rem;color:#fff;">Loading sketch...</strong>
+            <span id="cellCoordBadge" class="badge badge-dark mono">Cell: —</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="zoomOutBtn" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.3);">Zoom &minus;</button>
+            <span id="zoomLabel" class="mono" style="font-size:0.84rem;min-width:48px;text-align:center;">100%</span>
+            <button type="button" id="zoomInBtn" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.3);">Zoom +</button>
+            <button type="button" id="zoomResetBtn" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.3);">Fit</button>
+            <button type="button" id="fullscreenBtn" class="btn btn-light btn-sm">Fullscreen</button>
+          </div>
+        </div>
+
+        <div class="canvas-viewport" id="canvasViewport">
+          <canvas id="gridCanvas"></canvas>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:rgba(250,247,242,0.72);font-size:0.8rem;">
+          <span>Tip: Click or tap any square to highlight/toggle it while sketching. Proportional image scaling is strictly preserved.</span>
+          <span id="imageDimsLabel" class="mono"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="js/grid-studio.js"></script>
+</body>
+</html>

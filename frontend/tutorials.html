@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drawing Tutorials – Dhiru Art</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <section class="section section-white" style="padding-bottom:32px;">
+    <div class="container">
+      <span class="eyebrow" data-i18n="tut_eyebrow">Atelier Lessons</span>
+      <h1 data-i18n="tut_title">Drawing Tutorials &amp; Techniques</h1>
+      <p class="lead" data-i18n="tut_lead">Step-by-step drawing lessons covering grid construction, pencil grade selection (2H–8B), smooth graphite shading, and portrait proportions.</p>
+    </div>
+  </section>
+
+  <section class="section section-cream" style="padding-top:32px;">
+    <div class="container">
+      <div class="filter-bar">
+        <select id="tutCategoryFilter" class="form-control" style="max-width:220px;">
+          <option value="">All Categories</option>
+        </select>
+        <select id="tutDifficultyFilter" class="form-control" style="max-width:190px;">
+          <option value="">All Difficulties</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;cursor:pointer;">
+          <input type="checkbox" id="tutGridOnly" /> Grid-Based Lessons Only
+        </label>
+      </div>
+
+      <div class="grid-3" id="tutorialsGrid">
+        <div class="loader"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tutorial Reader Modal -->
+  <div class="modal-backdrop" id="tutorialModal">
+    <div class="modal-card" style="width:min(860px,100%);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+        <span class="badge badge-bronze" id="modalTutMeta">Tutorial</span>
+        <button type="button" class="btn btn-outline btn-sm" id="closeTutModalBtn">Close</button>
+      </div>
+      <h2 id="modalTutTitle"></h2>
+      <p class="muted" id="modalTutDesc"></p>
+      <div id="modalTutVideo" class="mt-2"></div>
+      <div id="modalTutArtworkBtn" class="mt-2"></div>
+      <hr style="border:none;border-top:1px solid var(--border-soft);margin:20px 0;" />
+      <h3>Step-by-Step Guide</h3>
+      <div id="modalTutSteps" class="mt-2" style="display:flex;flex-direction:column;gap:16px;"></div>
+    </div>
+  </div>
+
+  <footer id="siteFooter"></footer>
+  <script type="module" src="js/tutorials.js"></script>
+</body>
+</html>
