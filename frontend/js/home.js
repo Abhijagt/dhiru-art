@@ -10,7 +10,7 @@ async function loadHomeData() {
   try {
     const [profileRes, featuredRes, popularRes, categoriesRes, reviewsRes] = await Promise.all([
       apiFetch("/api/artist/profile"),
-      apiFetch("/api/artworks?featured=true&limit=3"),
+      apiFetch("/api/artworks?featured=true&sort=recently_updated&limit=6"),
       apiFetch("/api/artworks?sort=most_liked&limit=3"),
       apiFetch("/api/categories"),
       apiFetch("/api/reviews?limit=3")

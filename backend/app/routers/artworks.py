@@ -76,10 +76,12 @@ def list_artworks(
         q = q.order_by(desc(Artwork.likes_count), desc(Artwork.created_at))
     elif sort == "most_viewed":
         q = q.order_by(desc(Artwork.views_count), desc(Artwork.created_at))
+    elif sort == "recently_updated":
+        q = q.order_by(desc(Artwork.updated_at), desc(Artwork.id))
     elif sort == "title":
         q = q.order_by(asc(Artwork.title))
     else:
-        q = q.order_by(desc(Artwork.created_at))
+        q = q.order_by(desc(Artwork.created_at), desc(Artwork.id))
 
     total = q.count()
     items = q.offset((page - 1) * limit).limit(limit).all()
