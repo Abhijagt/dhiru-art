@@ -290,6 +290,17 @@ if (!window.__dhiruLangListenerAttached) {
     renderHeader(_currentActivePage);
     renderFooter();
   });
+
+  // Register PWA manifest & Service Worker on every page for mobile/desktop app installation
+  if (!document.querySelector('link[rel="manifest"]')) {
+    const manifestLink = document.createElement("link");
+    manifestLink.rel = "manifest";
+    manifestLink.href = "/manifest.webmanifest";
+    document.head.appendChild(manifestLink);
+  }
+  if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
 }
 
 export function buildArtworkCard(art, onAction) {
